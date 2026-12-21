@@ -2,6 +2,8 @@
 
 A personal research project. It paper-trades on real market data. It's not a service, and nothing here is investment advice.
 
+The real app runs on a private server that only I can reach, so there's no public link to it. To see how it works, try the [interactive demo](https://claude.ai/artifact/H84ZEPFyBdpbTy2nZVksgu). It's a replica with sample data, and it includes a two-minute guided tour that follows one trade from the AI's idea to the audit log.
+
 ## The question
 
 Do an AI's trading calls on crypto perpetual futures beat simple rules? Backtesting can't answer that, because a language model has already seen historical prices. So Perpetron only judges the AI on live data as it arrives.
