@@ -1,54 +1,33 @@
-# Stiver: one place for your whole financial picture
+# Stiver
 
-**Live at [stiver.io](https://stiver.io).** Personal finance web app, in English and Bahasa Indonesia, with early users.
+Live at [stiver.io](https://stiver.io), in English and Bahasa Indonesia.
 
-## The problem
+## Why
 
-I couldn't find an app that manages income, spending, investments, debt and money lent in a single place. Budgeting apps stop at spending. Investment apps stop at the portfolio. Almost all of them pick one currency and apply it to everything, so once you hold savings in one currency, shares in another and a loan in a third, the numbers stop meaning anything.
+I wanted to see my income, spending, investments and debts in one app. Budgeting apps only cover spending, investment apps only cover the portfolio, and most of them convert everything to one currency. My savings, shares and loans aren't all in the same currency, so the totals never made sense.
 
-## Who it's for
+## What it does
 
-- Individuals who want to know where they stand: what they save, how their investments grow, how fast their debt goes down
-- Households that manage money together and need to see who did what
-- People who live with more than one currency
+- Tracks spending against monthly budgets, and against one-off budgets for things like a trip
+- Tracks investments with buys, sells, average cost and profit or loss, using live prices for crypto, US and Indonesian stocks, and gold
+- Tracks loans and money lent against real accounts, so a repayment moves money into an account and lowers the balance owed
+- Shows net worth across all of it, with each account kept in its own currency
+- Lets a household share one set of books, with every record showing who added or changed it
 
-## What I built
+## Decisions worth explaining
 
-| You ask | Stiver shows |
-|---|---|
-| How much do I really save a month? | Income, spending and net per day and category, against budgets |
-| Are my investments growing? | Holdings with buys, sells, average cost and profit or loss, at live prices, in your own currency |
-| What do I owe, and how close am I to zero? | Loans with payments that reduce the balance, and the time left |
-| Who owes me, and how much is still out? | Money lent leaves a real account, and repayments land in one |
-| What am I worth? | Net worth with month-over-month change, plus a one-tap switch that hides every balance |
-| Who did what with our money? | Household access: shared books, roles, and an activity feed |
+I defined activation before launch: a new user counts as activated if, within 7 days, they add something besides spending (an investment, a loan, money lent or a second currency). If most people only log expenses, Stiver is really a budgeting app, and I'd want to know that early.
 
-Other product decisions I'm proud of: transfers between your own accounts are never counted as income or spending, each account keeps its own currency, special-occasion budgets (like a trip) sit beside monthly ones, and a sample-data mode lets people try everything without touching real data.
+Engagement is measured weekly. People tend to log several days of spending at once, so a daily metric would make them look inactive.
 
-## Product thinking
+There's no bank syncing. Bank API coverage in Indonesia is patchy, and storing bank credentials is a security liability I didn't want to take on yet.
 
-**A headline metric that tests the thesis, not just activity.** Stiver's bet is that people want everything in one place. So activation is defined as the share of new users who, within 7 days, set up at least two kinds of things beyond spending: an investment, a loan, money lent or a second currency. If almost everyone only logs expenses, Stiver is a budgeting app with extras, and that's just as valuable to know.
+## How it's built
 
-**Engagement defined honestly.** The lead engagement metric is weekly, not daily, active users, because people log in batches. Churn counts from a user's last record, so someone who logs every Sunday and skips a week isn't miscounted.
+Plain JavaScript on Vercel, Supabase for auth and the database, PostHog for analytics. Row-level security means each user can only read their own data or their household's.
 
-**Guardrails beside growth.** Save reliability, app speed on a mid-range Android phone over 4G, price freshness and recurring-entry accuracy all have targets, because a finance app that grows while losing data has failed.
+Every change goes to staging first. Changes are sorted into three risk tiers based on the files they touch. Changes to money, auth or the database get an extra review and a manual check from me before release. A smoke test runs against production after each release.
 
-**Deliberate no's.** No bank syncing for now: coverage in Indonesia is uneven and holding bank credentials is a serious security responsibility. No trading, tax advice or investment recommendations.
+## What I'd do differently
 
-## How it was built
-
-Stiver is built by Claude Code working from my specs, with me as the only human: I set direction, approve designs and say "Release".
-
-- **Design first.** Every UI change is designed in Figma, in phone width and dark mode, before it's built.
-- **Risk tiers.** A script sorts every change by the files it touches. Styling and copy need CI only. App logic adds an automated PR review. Money, sign-in and database changes add an independent review session and my check on staging.
-- **Staging before production.** Every change lands on staging first. A release merges staging into production, then a smoke test checks the critical paths on the live site.
-- **Security.** Row-level security on every table, so a user sees only their own data or their household's. Money is stored as whole minor units plus a currency code. No secrets in the repository.
-- **Cost as a release metric.** Every task's AI cost is recorded against a target for its tier.
-
-**Stack:** plain HTML, CSS and JavaScript (no build step) on Vercel, Supabase for sign-in, database and row-level security, PostHog for product analytics.
-
-## What I learned
-
-The first version used a team of AI role agents: a PM, a Tech Lead, QA and a Designer, messaging each other. It worked, but four releases cost about $48 each, and one five-day session alone cost $274.55. Agents re-read each other's context and lost detail at every hand-off. Rebuilding the workflow around one fresh session per task, with scripts doing the waiting and tests as the definition of done, brought a full release down to $0.58. [More on the workflow](how-i-build-with-ai.md).
-
-The repository is private. Read access for a review is available on request.
+I started with several AI agents in separate roles (PM, tech lead, QA, designer) passing work between them. It cost around $48 per release, and one five-day session alone cost $274. I switched to a single fresh session per task, and releases now cost under a dollar. Details are in [how I work with Claude Code](how-i-build-with-ai.md).
