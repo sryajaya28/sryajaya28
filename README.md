@@ -10,4 +10,4 @@ I don't write code. I write specs and make the product calls, and Claude Code do
 
 I also wrote up [how I work with Claude Code](case-studies/how-i-build-with-ai.md), and the templates I start every project from are in [starter-kit](https://github.com/sryajaya28/starter-kit).
 
-Both product repos are private. If you'd like to look at the code, contact me at <contact> and I'll give you read access.
+Both product repos are private. If you'd like to look at the code, contact me at suryajaya.378@gmail.com and I'll give you read access.
