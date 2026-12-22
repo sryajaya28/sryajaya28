@@ -1,6 +1,6 @@
 # Surya Jaya
 
-Product manager, 7+ years in crypto and fintech, mostly exchange and trading infrastructure: spot, derivatives, OTC, B2B APIs and withdrawal security.
+Product manager, 8+ years in crypto and fintech, mostly exchange and trading infrastructure: spot, derivatives, OTC, B2B APIs and withdrawal security.
 
 I don't write code. I write specs and make the product calls, and Claude Code does the building. Two things I've made this way:
 
